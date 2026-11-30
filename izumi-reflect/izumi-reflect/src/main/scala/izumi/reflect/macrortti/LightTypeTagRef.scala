@@ -180,6 +180,20 @@ object LightTypeTagRef extends LTTOrdering {
           p -> NameReference(SymName.LambdaParamName(idx, LightTypeTagRef.LambdaConstants.lambdaFakeParamDepth, inputSize)) // s"!FAKE_$idx"
       }
     }
+
+    /**
+      * The normal form of this lambda (issue #379 "Better lambda normal form").
+      *
+      * The normal form references the bound parameters positionally and uses negative depths for outer
+      * (enclosing) lambda contexts, so it is itself a primary-form lambda rather than a FAKE_n substitution.
+      */
+    def normalize(): Lambda = LambdaNorm.normalize(this)
+  }
+
+  object Lambda {
+    /** Smart constructor: build a lambda already in [[normalize normal form]] (issue #379). */
+    def make(input: List[SymName.LambdaParamName], output: AbstractReference): Lambda =
+      LambdaNorm.make(input, output)
   }
 
   /** Depth values of lambda parameters. */
