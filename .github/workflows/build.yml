@@ -95,6 +95,11 @@ jobs:
         scala: [ '2.13' ]
     steps:
       - uses: 7mind/github-env@minimal
+      # The checkout is shallow and has no tags. zio-sbt-website fills @VERSION@
+      # in the docs with the latest `v` tag, and falls back to version.sbt's
+      # snapshot version when it finds none.
+      - name: Fetch release tags
+        run: git fetch --force --tags origin
       - name: Publish Docs to NPM Registry
         env:
           CI_PULL_REQUEST: ${{ github.event_name == 'pull_request' }}
