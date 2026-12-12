@@ -19,13 +19,13 @@
 object PV {
   val sbt_scoverage = "2.4.4"
 
-  val sbt_pgp = "2.3.2"
+  val sbt_pgp = "2.4.0"
 
   val sbt_mima_version = "1.2.1"
 
-  val scala_js_version = "1.22.0"
+  val scala_js_version = "1.23.0"
 
-  val scala_native_version = "0.5.12"
+  val scala_native_version = "0.5.13"
 
   val sbt_crossproject_version = "1.4.0"
 
