@@ -23,7 +23,7 @@ object PV {
 
   val sbt_mima_version = "1.2.1"
 
-  val scala_js_version = "1.22.0"
+  val scala_js_version = "1.23.0"
 
   val scala_native_version = "0.5.12"
 
