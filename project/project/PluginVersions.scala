@@ -25,7 +25,7 @@ object PV {
 
   val scala_js_version = "1.23.0"
 
-  val scala_native_version = "0.5.12"
+  val scala_native_version = "0.5.13"
 
   val sbt_crossproject_version = "1.4.0"
 
