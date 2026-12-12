@@ -19,7 +19,7 @@
 object PV {
   val sbt_scoverage = "2.4.4"
 
-  val sbt_pgp = "2.3.2"
+  val sbt_pgp = "2.4.0"
 
   val sbt_mima_version = "1.2.1"
 
